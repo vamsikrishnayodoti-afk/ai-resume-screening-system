@@ -34,18 +34,18 @@ def init_db():
             description TEXT NOT NULL
         )
     """)
-# Check whether job_id column exists
-columns = [
-    row[1] for row in connection.execute(
-        "PRAGMA table_info(candidates)"
-    ).fetchall()
-]
+    # Check whether job_id column exists
+    columns = [
+        row[1] for row in connection.execute(
+            "PRAGMA table_info(candidates)"
+        ).fetchall()
+    ]
 
-# Add job_id if it is missing
-if "job_id" not in columns:
-    connection.execute(
-        "ALTER TABLE candidates ADD COLUMN job_id INTEGER"
-    )
+    # Add job_id if it is missing
+    if "job_id" not in columns:
+        connection.execute(
+            "ALTER TABLE candidates ADD COLUMN job_id INTEGER"
+         )
     connection.execute("""
         CREATE TABLE IF NOT EXISTS candidates (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
