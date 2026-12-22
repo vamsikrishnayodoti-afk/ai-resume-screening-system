@@ -1,1 +1,4 @@
 gunicorn
+flask
+pypDF2
+python-docx
