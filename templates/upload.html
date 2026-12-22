@@ -22,7 +22,7 @@
         <select name="job_id" required>
             <option value="">Choose a job</option>
 
-            {% for job in available_jobs %}
+            {% for job in jobs %}
             <option value="{{ job['id'] }}">
                 {{ job['title'] }}
             </option>
