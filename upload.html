@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Upload Your Resume</h1>
+    <p>Submit your resume to find the best job match.</p>
+
+    <form action="/upload" method="POST"
+          enctype="multipart/form-data">
+
+        <label>Full Name</label>
+        <input type="text" name="name"
+               placeholder="Enter your full name" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email"
+               placeholder="Enter your email" required>
+
+        <label>Select Job</label>
+        <select name="job_id" required>
+            <option value="">Choose a job</option>
+
+            {% for job in available_jobs %}
+            <option value="{{ job['id'] }}">
+                {{ job['title'] }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <label>Upload Resume</label>
+        <input type="file" name="resume"
+               accept=".pdf,.docx,.txt" required>
+
+        <button type="submit">Upload Resume</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

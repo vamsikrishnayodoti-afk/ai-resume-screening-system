@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | AI Resume Screening{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div>
+        <h1>AI Resume Screening System</h1>
+
+        <p>
+            Intelligent resume analysis and job matching
+            using Machine Learning.
+        </p>
+
+        <a class="btn" href="{{ url_for('upload') }}">
+            Screen a Resume
+        </a>
+    </div>
+</section>
+
+<h2>Available Job Opportunities</h2>
+
+<div class="job-grid">
+
+    {% for job in jobs %}
+
+    <div class="job-card">
+        <h3>{{ job.title }}</h3>
+
+        <p>{{ job.description }}</p>
+
+        <a href="{{ url_for('upload') }}" class="btn">
+            Match Resume
+        </a>
+    </div>
+
+    {% else %}
+
+    <p>No jobs available yet. Add a job to get started.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
